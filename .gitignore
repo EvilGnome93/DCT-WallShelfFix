@@ -1,0 +1,5 @@
+# Local development files
+_dev/
+
+# Player settings (the mod has complete defaults)
+config.json
