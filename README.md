@@ -27,7 +27,7 @@ You don't have to do anything: put a wall shelf on both sides of the wall, at th
 
 - DataCenter Tycoon (Steam, Windows)
 - [UE4SS](https://github.com/UE4SS-RE/RE-UE4SS) 4.0.0
-- [DCT ModKit](https://github.com/MajinBarx/DCTModKit) 0.6.0 or newer
+- [DCT ModKit](https://github.com/MajinBarx/DCTModKit) 0.8.0 or newer
 - Co-op: the host needs this mod, because the host's game plans the cables. Players without it should see the game's own
   tall openings instead of the small holes.
 

@@ -1,14 +1,14 @@
 {
   "id": "WallShelfFix",
   "name": "Wall Shelf Fix",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "EvilGnome93",
   "description": "Cables and pipes on a wall cable shelf go straight through walls instead of down to the floor and back up. Co-op is not tested yet.",
   "descriptions": {
     "nl": "Kabels en leidingen op een wandkabelgoot gaan recht door muren in plaats van naar de vloer en weer omhoog. Co-op is nog niet getest.",
     "de": "Kabel und Rohre auf einem Wand-Kabelregal gehen gerade durch Wände statt zum Boden und wieder hoch. Koop ist noch nicht getestet."
   },
-  "min_modkit": "0.6.0",
+  "min_modkit": "0.8.0",
   "multiplayer": "host_only",
   "settings": [
     {

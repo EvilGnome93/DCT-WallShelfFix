@@ -32,6 +32,8 @@ local function valid(o)
   local ok, r = pcall(function() return o:IsValid() end)
   return ok and r == true
 end
+-- Sold objects stay in memory for up to a minute and IsValid still accepts them, so placed things are checked with this.
+local alive = DCT.valid
 local function near(a, b) return math.abs(a - b) < 1 end
 local function name(o) return o:GetFName():ToString() end
 local function same(a, b) return near(a.X, b.X) and near(a.Y, b.Y) and near(a.Z, b.Z) end
@@ -47,7 +49,7 @@ end
 
 -- A thin placed piece that stands on the floor: { actor, x0, x1, y0, y1, z0, z1, axis = thin direction }, or nil
 local function read_wall(a)
-  if not valid(a) then return nil end
+  if not alive(a) then return nil end
   local O, E = {}, {}
   a:GetActorBounds(false, O, E, false)
   local w = { actor = a, x0 = O.X - E.X, x1 = O.X + E.X, y0 = O.Y - E.Y, y1 = O.Y + E.Y, z0 = O.Z - E.Z, z1 = O.Z + E.Z }
@@ -58,7 +60,7 @@ end
 
 -- A wall shelf: its box, with z0 as the shelf height
 local function read_shelf(a)
-  if not valid(a) then return nil end
+  if not alive(a) then return nil end
   local O, E = {}, {}
   a:GetActorBounds(false, O, E, false)
   return { x0 = O.X - E.X, x1 = O.X + E.X, y0 = O.Y - E.Y, y1 = O.Y + E.Y, z0 = O.Z - E.Z }
@@ -492,8 +494,8 @@ function M.new(opt)
           return
         end
         local o = list[at][1]
-        if valid(o) then
-          for _, l in ipairs(list[at][2]) do if valid(o[l.src]) then do_cable(o, l) end end
+        if alive(o) then
+          for _, l in ipairs(list[at][2]) do if alive(o[l.src]) then do_cable(o, l) end end
         end
       end
     else

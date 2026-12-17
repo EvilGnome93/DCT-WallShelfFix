@@ -1,7 +1,7 @@
 -- Wall Shelf Fix: cables on a wall cable shelf pass straight through walls at shelf height.
 -- The work is done in shelfpass.lua; this file starts it and stops it.
 
-local VERSION = "1.0.0"
+local VERSION = "1.0.1"
 local START_DELAY = 10      -- seconds after a save has loaded; until then the game is still building its menus
 local TICK = 50             -- ms; every tick does a small part of the work
 
