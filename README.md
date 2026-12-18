@@ -32,7 +32,10 @@ You don't have to do anything: put a wall shelf on both sides of the wall, at th
 
 ## Installing
 
-Download `WallShelfFix-v<version>.zip` from [Releases](https://github.com/EvilGnome93/DCT-WallShelfFix/releases) and
+The easy way: install **Wall Shelf Fix** with the [ModRack Launcher](https://github.com/ModworksDCT/DCT-Launcher) (before: DCT Launcher).
+It also installs UE4SS and the DCT ModKit, and keeps the mod up to date.
+
+By hand: download `WallShelfFix-v<version>.zip` from [Releases](https://github.com/EvilGnome93/DCT-WallShelfFix/releases) and
 unpack it so you get `DataCenter Tycoon\DCTMods\WallShelfFix\mod.json`. Start the game and load a save. The mod starts about 10 seconds after
 loading.
 
@@ -50,7 +53,7 @@ Back up your saves first, as with any mod: `%LOCALAPPDATA%\AITycoon\Saved\SaveGa
 
 ## Settings
 
-The [DCT Launcher](https://github.com/MajinBarx/DCT-Launcher) shows a settings window for this mod. Without the
+The [ModRack Launcher](https://github.com/ModworksDCT/DCT-Launcher) shows a settings window for this mod. Without the
 launcher, edit `config.json` in the mod folder. Restart the game after changing it.
 
 | Setting | Default | |
