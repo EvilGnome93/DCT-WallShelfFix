@@ -1,7 +1,7 @@
 {
   "id": "WallShelfFix",
   "name": "Wall Shelf Fix",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "author": "EvilGnome93",
   "description": "Cables and pipes on a wall cable shelf go straight through walls instead of down to the floor and back up. Co-op is not tested yet.",
   "descriptions": {
