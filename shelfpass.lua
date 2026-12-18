@@ -6,7 +6,8 @@
 
 local M = {}
 
-local FLOOR = 50          -- cm: corners below this height lie on the floor, above it on a shelf
+local FLOOR = 50          -- cm: corners less than this above their floor lie on the floor, higher on a shelf
+local ON_FLOOR = 6        -- cm: a wall whose bottom is this close to a floor stands on it (upstairs too)
 local MAX_GAP = 100       -- cm between the two sides of a detour
 local MAX_THICK = 17      -- cm, the thickest wall the game lets cables through (MaxWallPassThickness)
 local SHELF_REACH = 30    -- cm from the end of a shelf to the wall
@@ -47,7 +48,28 @@ end
 
 -- Walls ---------------------------------------------------------------------------------------------------------
 
--- A thin placed piece that stands on the floor: { actor, x0, x1, y0, y1, z0, z1, axis = thin direction }, or nil
+-- Does something stand on a floor at height z here? Second Floor (TheBeepBoop) puts a floor 4.25 m up, and walls
+-- built on it have their bottom there (18.12.2026).
+local BLACK = { R = 0, G = 0, B = 0, A = 0 }
+local function floor_at(x, y, z)
+  local lib, world = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary"), DCT.world()
+  if not valid(lib) or not world then return false end
+  local hit = {}
+  local from, to = { X = x, Y = y, Z = z + 30 }, { X = x, Y = y, Z = z - 30 }
+  if not lib:LineTraceSingle(world, from, to, 0, false, {}, 0, hit, true, BLACK, BLACK, 0) then return false end
+  local h = hit.OutHit or hit
+  return h.Time ~= nil and math.abs(from.Z + h.Time * (to.Z - from.Z) - z) <= ON_FLOOR
+end
+
+-- The floor under height z: the ground (0) or the bottom of a wall that stands lower, upstairs.
+local function floor_below(walls, z)
+  local f = 0
+  for _, w in ipairs(walls) do if w.z0 > f and w.z0 <= z + ON_FLOOR then f = w.z0 end end
+  return f
+end
+local function low(walls, z) return z < floor_below(walls, z) + FLOOR end
+
+-- A thin placed piece that stands on a floor: { actor, x0, x1, y0, y1, z0, z1, axis = thin direction }, or nil
 local function read_wall(a)
   if not alive(a) then return nil end
   local O, E = {}, {}
@@ -55,7 +77,15 @@ local function read_wall(a)
   local w = { actor = a, x0 = O.X - E.X, x1 = O.X + E.X, y0 = O.Y - E.Y, y1 = O.Y + E.Y, z0 = O.Z - E.Z, z1 = O.Z + E.Z }
   local dx, dy = w.x1 - w.x0, w.y1 - w.y0
   w.axis = dx <= dy and "X" or "Y"
-  if math.min(dx, dy) <= MAX_THICK and math.max(dx, dy) >= 20 and w.z0 < 10 and w.z1 > 60 then return w end
+  if not (math.min(dx, dy) <= MAX_THICK and math.max(dx, dy) >= 20 and w.z1 - w.z0 > 60) then return nil end
+  if w.z0 < 10 then return w end
+  -- higher up: only on a floor of its own (a wall sign hangs, it does not stand), looked for on both sides
+  local cx, cy, side = O.X, O.Y, math.min(dx, dy) / 2 + 15
+  for _, d in ipairs({ -side, side }) do
+    local x, y = cx, cy
+    if w.axis == "X" then x = cx + d else y = cy + d end
+    if floor_at(x, y, w.z0) then return w end
+  end
 end
 
 -- A wall shelf: its box, with z0 as the shelf height
@@ -105,11 +135,11 @@ local function strip(p, walls)
   while i + 3 <= #p do
     local a, b = p[i], p[i + 1]
     local cut = false
-    if a.Z > FLOOR and b.Z < FLOOR and near(a.X, b.X) and near(a.Y, b.Y) then
+    if not low(walls, a.Z) and low(walls, b.Z) and near(a.X, b.X) and near(a.Y, b.Y) then
       local j = i + 2                                   -- last corner on the floor
-      while j < #p and j < i + 4 and p[j + 1].Z < FLOOR do j = j + 1 end
+      while j < #p and j < i + 4 and low(walls, p[j + 1].Z) do j = j + 1 end
       local c, d = p[j], p[j + 1]
-      if d and c.Z < FLOOR and near(a.Z, d.Z) and near(c.X, d.X) and near(c.Y, d.Y)
+      if d and low(walls, c.Z) and near(a.Z, d.Z) and near(c.X, d.X) and near(c.Y, d.Y)
          and (near(a.X, d.X) or near(a.Y, d.Y)) and math.abs(a.X - d.X) + math.abs(a.Y - d.Y) <= MAX_GAP then
         local first, last = i, j + 1                    -- keep p[first] and p[last] as ends of the straight piece
         -- the game sometimes steps aside along the wall first and back after it: go back to the shelf line
@@ -364,7 +394,7 @@ function M.new(opt)
     local c = pass.cross[x.wall]
     if not c then c = { high = false }; pass.cross[x.wall] = c end
     c[#c + 1] = x
-    if x.z > FLOOR then c.high = true end
+    if not low(S.walls, x.z) then c.high = true end
   end
 
   -- One cable: straighten it if needed, and note where it passes walls. Known cables are only looked at again if
@@ -380,7 +410,7 @@ function M.new(opt)
       return
     end
     local blocked, high = false, false
-    for _, v in ipairs(p) do if v.Z > FLOOR then high = true; break end end
+    for _, v in ipairs(p) do if not low(S.walls, v.Z) then high = true; break end end
     if high and pass.lead then
       local before = str(p)
       local n = strip(p, S.walls)
