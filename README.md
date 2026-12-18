@@ -45,7 +45,9 @@ Back up your saves first, as with any mod: `%LOCALAPPDATA%\AITycoon\Saved\SaveGa
   second before it becomes a small hole.
 - Walls stay solid: you can't walk through them.
 - Only walls the game itself lets cables through (up to 17 cm thick) count.
-- Works upstairs with [Second Floor](https://github.com/TheBeepBoop/DCT-Second-Floor) too, on walls you build there.
+- Works upstairs with [Second Floor](https://github.com/TheBeepBoop/DCT-Second-Floor) too, on walls you build there. Wall
+  shelves can only be placed upstairs once Second Floor has a fix for it (offered to its maker): the game hangs them at
+  fixed heights above the ground floor.
 
 ## Settings
 
