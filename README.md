@@ -7,8 +7,7 @@ to the floor, takes them through the wall at the bottom and brings them back up 
 |---|---|
 | ![Cables leave the shelf, go through the wall at the floor and climb back up](images/before.jpg) | ![Cables stay on the shelf and go straight through the wall, each through its own small hole](images/after.jpg) |
 
-> Co-Op should work, but nobody has tried it with a second player so far. Back up your saves
-> before trying the mod, and please report problems in
+> Tested in co-op. Back up your saves before trying the mod, and please report problems in
 > [Issues](https://github.com/EvilGnome93/DCT-WallShelfFix/issues).
 
 ## What it does
